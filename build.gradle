@@ -6,7 +6,11 @@ plugins {
 }
 
 repositories {
-    mavenLocal()
+    // restrict mavenLocal to SGr libraries: artifacts installed by Maven lack Gradle module metadata,
+    // which would make the resolved dependency graph (and the lock state) differ from CI.
+    mavenLocal {
+        content { includeGroup 'com.smartgridready' }
+    }
     mavenCentral()
 
     maven {
