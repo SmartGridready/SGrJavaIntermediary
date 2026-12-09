@@ -46,12 +46,16 @@ configurations {
     compileOnly {
         extendsFrom annotationProcessor
     }
+    compileClasspath {
+        resolutionStrategy.activateDependencyLocking()
+    }
 }
 
 dependencies {
     // Spring
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
     // jackson2 compatibility required, because commhandler depends on it
     implementation 'org.springframework.boot:spring-boot-jackson2'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
@@ -74,8 +78,6 @@ dependencies {
     runtimeOnly 'com.h2database:h2'
 
     // SmartGridready
-    implementation "com.smartgridready:sgr-specification:${sgrSpecVersion}"
-    implementation "com.smartgridready:sgr-driver-api:${sgrApiVersion}"
     implementation "com.smartgridready:sgr-commhandler:${sgrJavaVersion}"
     runtimeOnly "com.smartgridready:sgr-driver-j2mod:${sgrModbusVersion}"
     runtimeOnly "com.smartgridready:sgr-driver-apachehttp:${sgrRestVersion}"
