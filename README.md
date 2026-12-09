@@ -86,7 +86,7 @@ You can add EI-XML from different repositories:
 - From an arbitrary web resource/URI: `http://localhost:8080/eiXml/web-resource`
 - From a local file: `http://localhost:8080/eiXml/local-file`
 
-You can read (GET) and write (PUT) data of devices:
+You can read (GET) and write (POST) data of devices:
 
 - `http://localhost:8080/value/<deviceName>/<functionalProfileName>/<dataPointName>`
 
